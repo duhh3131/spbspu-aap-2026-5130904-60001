@@ -5,10 +5,10 @@
 
 namespace benzer
 {
-  class Ellipse : public Shape
+  class Ellipse: public Shape
   {
   public:
-    Ellipse(double radiusX, double radiusY, const point_t& position);
+    Ellipse(double radius_x, double radius_y, const point_t& position);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
@@ -17,8 +17,8 @@ namespace benzer
     void scale(double coefficient) override;
 
   private:
-    double radiusX_;
-    double radiusY_;
+    double radius_x_;
+    double radius_y_;
     point_t position_;
   };
 }

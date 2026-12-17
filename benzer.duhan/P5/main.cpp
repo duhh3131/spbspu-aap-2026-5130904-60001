@@ -8,8 +8,7 @@
 
 namespace
 {
-  void scaleShapes(benzer::Shape** shapes, int count,
-      const benzer::point_t& point, double coefficient)
+  void scaleShapes(benzer::Shape** shapes, int count, const benzer::point_t& point, double coefficient)
   {
     if (coefficient <= 0.0)
     {
@@ -29,49 +28,59 @@ namespace
 
   void printInfo(benzer::Shape** shapes, int count)
   {
-    double totalArea = 0.0;
-    double minX = 0.0;
-    double maxX = 0.0;
-    double minY = 0.0;
-    double maxY = 0.0;
+    const double two = 2.0;
+    double total_area = 0.0;
+    double min_x = 0.0;
+    double max_x = 0.0;
+    double min_y = 0.0;
+    double max_y = 0.0;
 
     for (int i = 0; i < count; ++i)
     {
       const benzer::rectangle_t frame = shapes[i]->getFrameRect();
-      const double left = frame.pos.x - frame.width / 2.0;
-      const double right = frame.pos.x + frame.width / 2.0;
-      const double bottom = frame.pos.y - frame.height / 2.0;
-      const double top = frame.pos.y + frame.height / 2.0;
+      const double left = frame.pos.x - frame.width / two;
+      const double right = frame.pos.x + frame.width / two;
+      const double bottom = frame.pos.y - frame.height / two;
+      const double top = frame.pos.y + frame.height / two;
 
       if (i == 0)
       {
-        minX = left;
-        maxX = right;
-        minY = bottom;
-        maxY = top;
+        min_x = left;
+        max_x = right;
+        min_y = bottom;
+        max_y = top;
       }
       else
       {
-        if (left < minX) minX = left;
-        if (right > maxX) maxX = right;
-        if (bottom < minY) minY = bottom;
-        if (top > maxY) maxY = top;
+        if (left < min_x)
+        {
+          min_x = left;
+        }
+        if (right > max_x)
+        {
+          max_x = right;
+        }
+        if (bottom < min_y)
+        {
+          min_y = bottom;
+        }
+        if (top > max_y)
+        {
+          max_y = top;
+        }
       }
 
-      totalArea += shapes[i]->getArea();
+      total_area += shapes[i]->getArea();
 
       std::cout << "Shape " << i + 1 << ":\n";
       std::cout << "Area: " << shapes[i]->getArea() << '\n';
-      std::cout << "Frame: " << frame.width << " x "
-                << frame.height << ", center ("
-                << frame.pos.x << ", " << frame.pos.y << ")\n";
+      std::cout << "Frame: " << frame.width << " x " << frame.height << ", center (" << frame.pos.x << ", "
+                << frame.pos.y << ")\n";
     }
 
-    std::cout << "Total area: " << totalArea << '\n';
-    std::cout << "Common frame: " << maxX - minX << " x "
-              << maxY - minY << ", center ("
-              << (minX + maxX) / 2.0 << ", "
-              << (minY + maxY) / 2.0 << ")\n";
+    std::cout << "Total area: " << total_area << '\n';
+    std::cout << "Common frame: " << max_x - min_x << " x " << max_y - min_y << ", center (" << (min_x + max_x) / two
+              << ", " << (min_y + max_y) / two << ")\n";
   }
 }
 
@@ -81,9 +90,19 @@ int main()
 
   try
   {
-    shapes[0] = new benzer::Rectangle(8.0, 4.0, {2.0, 3.0});
-    shapes[1] = new benzer::Ellipse(3.0, 2.0, {-4.0, 1.0});
-    shapes[2] = new benzer::Rubber(5.0, 2.0, {6.0, 2.0}, {5.0, 2.0});
+    const double rect_width = 8.0;
+    const double rect_height = 4.0;
+    const benzer::point_t rect_pos = {2.0, 3.0};
+    shapes[0] = new benzer::Rectangle(rect_width, rect_height, rect_pos);
+    const double ellipse_rx = 3.0;
+    const double ellipse_ry = 2.0;
+    const benzer::point_t ellipse_pos = {-4.0, 1.0};
+    shapes[1] = new benzer::Ellipse(ellipse_rx, ellipse_ry, ellipse_pos);
+    const double outer_r = 5.0;
+    const double inner_r = 2.0;
+    const benzer::point_t outer_pos = {6.0, 2.0};
+    const benzer::point_t inner_pos = {5.0, 2.0};
+    shapes[2] = new benzer::Rubber(outer_r, inner_r, outer_pos, inner_pos);
 
     std::cout << std::fixed << std::setprecision(2);
     std::cout << "Before scaling:\n";

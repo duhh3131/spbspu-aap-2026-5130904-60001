@@ -2,12 +2,12 @@
 
 #include <stdexcept>
 
-benzer::Ellipse::Ellipse(double radiusX, double radiusY, const point_t& position):
-  radiusX_(radiusX),
-  radiusY_(radiusY),
+benzer::Ellipse::Ellipse(double radius_x, double radius_y, const point_t& position):
+  radius_x_(radius_x),
+  radius_y_(radius_y),
   position_(position)
 {
-  if (radiusX <= 0.0 || radiusY <= 0.0)
+  if (radius_x <= 0.0 || radius_y <= 0.0)
   {
     throw std::invalid_argument("Invalid ellipse dimensions");
   }
@@ -15,12 +15,14 @@ benzer::Ellipse::Ellipse(double radiusX, double radiusY, const point_t& position
 
 double benzer::Ellipse::getArea() const
 {
-  return 3.14159265358979323846 * radiusX_ * radiusY_;
+  const double pi = 3.14159265358979323846;
+  return pi * radius_x_ * radius_y_;
 }
 
 benzer::rectangle_t benzer::Ellipse::getFrameRect() const
 {
-  return {2.0 * radiusX_, 2.0 * radiusY_, position_};
+  const double two = 2.0;
+  return {two * radius_x_, two * radius_y_, position_};
 }
 
 void benzer::Ellipse::move(const point_t& point)
@@ -41,6 +43,6 @@ void benzer::Ellipse::scale(double coefficient)
     throw std::invalid_argument("Invalid scale coefficient");
   }
 
-  radiusX_ *= coefficient;
-  radiusY_ *= coefficient;
+  radius_x_ *= coefficient;
+  radius_y_ *= coefficient;
 }
